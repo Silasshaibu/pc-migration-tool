@@ -1,0 +1,67 @@
+{
+  "name": "pc-migration-tool",
+  "version": "1.0.0",
+  "description": "Transfer installed software and settings between Windows PCs",
+  "author": "Your Name",
+  "license": "MIT",
+  "main": "main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run client\" \"npm run electron\"",
+    "client": "cd client && npm start",
+    "electron": "wait-on http://localhost:3000 && electron .",
+    "build": "cd client && npm run build",
+    "dist": "npm run build && electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.pcmigration.app",
+    "productName": "PC Migration Tool",
+    "directories": {
+      "buildResources": "assets"
+    },
+    "files": [
+      "main/**/*",
+      "client/build/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "archiver": "^5.3.1",
+    "axios": "^1.6.0",
+    "decompress": "^4.2.1",
+    "dotenv": "^16.3.1",
+    "electron-is-dev": "^2.0.0",
+    "electron-log": "^5.0.1",
+    "electron-store": "^8.1.0",
+    "fs-extra": "^11.2.0",
+    "lodash": "^4.17.21",
+    "node-7z": "^3.0.0",
+    "progress": "^2.0.3",
+    "regedit": "^3.0.3",
+    "socket.io": "^4.6.1",
+    "uuid": "^9.0.0"
+  }
+}
